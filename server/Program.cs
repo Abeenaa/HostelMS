@@ -26,6 +26,8 @@ builder.Services.AddSingleton(sp => new JwtHelper(
     int.Parse(jwtSettings["ExpirationHours"] ?? "24")
 ));
 
+builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IAuthService, HostelManagementSystem.Services.AuthService>();
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
