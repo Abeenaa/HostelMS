@@ -27,6 +27,7 @@ builder.Services.AddSingleton(sp => new JwtHelper(
 ));
 
 builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IAuthService, HostelManagementSystem.Services.AuthService>();
+builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IUserService, HostelManagementSystem.Services.UserService>();
 
 builder.Services.AddAuthentication(options =>
 {
