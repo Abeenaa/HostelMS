@@ -1,40 +1,57 @@
 # Hostel Management System
 
-A full-stack web application for managing student hostel operations including room allocation, fee management, maintenance requests, and visitor tracking.
+A comprehensive web-based solution for managing university hostel operations, including room allocation, fee management, maintenance tracking, and visitor logging.
 
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-CC2927?logo=microsoftsqlserver)](https://www.microsoft.com/sql-server)
 
-## 🚀 Quick Start
+## Features
+
+### Administrative Functions
+- Hostel, block, and room management
+- User account administration
+- Application approval workflow
+- Fee rate configuration
+- System-wide reporting and analytics
+- Announcement broadcasting
+
+### Operational Functions  
+- Room allocation and assignment
+- Check-in and check-out processing
+- Room transfer management
+- Payment recording and tracking
+- Maintenance request tracking
+- Visitor access logging
+
+### Student Services
+- Online application submission
+- Room and allocation information
+- Fee balance and payment history
+- Maintenance request submission
+- Announcement viewing
+
+## Quick Start
 
 ```bash
-# 1. Clone and navigate
-git clone https://github.com/your-username/HostelMS.git
+# Clone repository
+git clone <repository-url>
 cd HostelMS
 
-# 2. Start the server (Terminal 1)
+# Server setup
 cd server
 dotnet restore
 dotnet ef database update
 dotnet run
 
-# 3. Start the client (Terminal 2)
+# Client setup (new terminal)
 cd client
 npm install
 npm start
 
-# 4. Login at http://localhost:3000
-# Default Admin: admin / Admin@123
+# Access application at http://localhost:3000
+# API documentation at http://localhost:5000/swagger
 ```
-
-## Team Members
-
-- Abenezer Endalew (0066/15)
-- Amerti Tesfa (0135/15)
-- Lalisa Merga (0666/15)
-- Debela Kebede (0301/15)
-- Gelana Zerihun (0469/15)
 
 ## Technology Stack
 
@@ -51,9 +68,10 @@ HostelMS/
 ├── server/                     # ASP.NET Core Web API
 │   ├── Controllers/           # API endpoints
 │   ├── Services/              # Business logic layer
-│   ├── Data/                  # EF Core context, repositories, migrations
+│   ├── Data/                  # EF Core context, migrations, seed data
 │   ├── Models/                # Domain entities
 │   ├── DTOs/                  # Data Transfer Objects
+│   ├── Helpers/               # Utility classes
 │   └── Program.cs             # Application entry point
 ├── client/                     # React application
 │   ├── src/
@@ -63,12 +81,7 @@ HostelMS/
 │   │   ├── context/           # React context (auth, etc.)
 │   │   └── App.jsx            # Main app component
 │   └── package.json
-├── database/                   # Database scripts and documentation
-│   ├── schema.sql             # Database schema DDL
-│   ├── seed-data.sql          # Initial seed data
-│   └── data-dictionary.md     # Complete data dictionary
-└── docs/                       # Project documentation
-    └── Mini-SRS.pdf           # Software Requirements Specification
+└── README.md                   # Project documentation
 ```
 
 ## Prerequisites
@@ -137,17 +150,9 @@ npm start
 
 The React app will start on `http://localhost:3000`.
 
-### 4. Database Setup (Alternative Method)
+## Prerequisites
 
-If you prefer to run SQL scripts manually:
-
-```bash
-# From the database/ folder
-# 1. Run schema.sql to create tables
-# 2. Run seed-data.sql to populate initial data
-```
-
-## Default Login Credentials
+Before running the application, ensure you have:
 
 After running seed data, use these accounts:
 
@@ -161,29 +166,24 @@ After running seed data, use these accounts:
 
 ## User Roles and Features
 
-### Administrator
-- Manage hostels, blocks, and rooms
-- Create and deactivate user accounts
-- Approve/reject accommodation applications
-- Set fee rates per room type
-- View all reports (occupancy, payments, maintenance)
-- Post announcements
+**Administrator**  
+Complete system control including infrastructure management, user administration, application processing, and system configuration.
 
-### Warden
-- Allocate approved students to rooms
-- Record check-in, check-out, and room transfers
-- Record fee payments
-- Update maintenance request status
-- Log visitor entries and exits
-- Post announcements
+**Warden**  
+Operational management including room allocation, check-in/out processing, payment recording, and maintenance coordination.
 
-### Student (Resident)
-- Submit accommodation applications
-- View room allocation and check-in details
-- View fee balance and payment history
-- Submit maintenance requests
-- Track maintenance request status
-- Read announcements
+**Student**  
+Self-service access for applications, room information, fee tracking, and maintenance requests.
+
+## Default Login Credentials
+
+| Role | Username | Password |
+|------|----------|----------|
+| Administrator | admin | Admin@123 |
+| Warden | warden1 | Warden@123 |
+| Student | student1 | Student@123 |
+
+> **Warning**: Change default passwords immediately in production environments.
 
 ## API Documentation
 
@@ -243,63 +243,20 @@ dotnet ef database update <PreviousMigrationName>
 
 ## Testing the System
 
-The system implements all 20 user stories from the Mini SRS. For the complete testing checklist, see `docs/Testing-Checklist.md`.
+The system implements comprehensive functionality covering user management, room allocation, fee processing, and maintenance tracking. All server-side validation and business rules are enforced through the API layer.
 
 ### Key Business Rules Enforced
 
-- ✅ Room capacity never exceeded (BR-01)
-- ✅ One active allocation per student (BR-02)
-- ✅ Approval required before allocation (BR-04)
-- ✅ Payment cannot exceed balance (BR-08)
-- ✅ All 12 business rules from Mini SRS enforced server-side
+- Room capacity limits strictly enforced
+- Single active allocation per student
+- Mandatory approval before room allocation
+- Payment validation against outstanding balance
+- Comprehensive server-side validation for all operations
 
-## Troubleshooting
+## Project Information
 
-### Server Issues
-
-**Error: "Cannot connect to SQL Server"**
-- Verify SQL Server is running
-- Check connection string in `appsettings.json`
-- Ensure database exists or run migrations
-
-**Error: "Migration already applied"**
-- Delete database and re-apply: `dotnet ef database drop` then `dotnet ef database update`
-
-### Client Issues
-
-**Error: "Network Error / API not responding"**
-- Ensure server is running on port 7001/5001
-- Check CORS settings in server `Program.cs`
-- Verify API base URL in `src/services/api.js`
-
-**Error: "Module not found"**
-- Run `npm install` again
-- Delete `node_modules` and `package-lock.json`, then `npm install`
-
-## Security Considerations
-
-- Passwords are hashed using BCrypt with salt
-- JWT tokens expire after 24 hours
-- Role-based authorization enforced on all protected endpoints
-- Input validation on both client and server
-- SQL injection prevention via parameterized queries (EF Core)
-- No secrets committed to repository
-
-## Future Enhancements
-
-Out-of-scope features documented in Mini SRS: online payments, SMS/email notifications, native mobile app, biometric access, university system integration, meal management.
-
-## Course Project Information
-
-**Course**: Event-Driven Programming  
-**Institution**: Haramaya University, Department of Software Engineering  
-**Instructor**: Mr. Gizachew Belayneh  
-**Submission Date**: January 06, 2027
+Academic software engineering project demonstrating full-stack development with modern technologies and professional coding practices.
 
 ## License
 
-This project is developed as a course project for academic purposes.
-
-## Support and Contact
-
-For issues or questions, contact the development team through the course instructor.
+Developed for academic purposes.
