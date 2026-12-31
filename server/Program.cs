@@ -32,6 +32,7 @@ builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IRoomTypeS
 builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IHostelService, HostelManagementSystem.Services.HostelService>();
 builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IBlockService, HostelManagementSystem.Services.BlockService>();
 builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IRoomService, HostelManagementSystem.Services.RoomService>();
+builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IApplicationService, HostelManagementSystem.Services.ApplicationService>();
 
 builder.Services.AddAuthentication(options =>
 {
