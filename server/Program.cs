@@ -28,6 +28,10 @@ builder.Services.AddSingleton(sp => new JwtHelper(
 
 builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IAuthService, HostelManagementSystem.Services.AuthService>();
 builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IUserService, HostelManagementSystem.Services.UserService>();
+builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IRoomTypeService, HostelManagementSystem.Services.RoomTypeService>();
+builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IHostelService, HostelManagementSystem.Services.HostelService>();
+builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IBlockService, HostelManagementSystem.Services.BlockService>();
+builder.Services.AddScoped<HostelManagementSystem.Services.Interfaces.IRoomService, HostelManagementSystem.Services.RoomService>();
 
 builder.Services.AddAuthentication(options =>
 {
